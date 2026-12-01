@@ -129,40 +129,94 @@ window.YantraUI = (function () {
 
           <a href="./booking.html" class="btn-teal">Book A Stay</a>
 
-          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-label="Open Menu">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open Menu">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
             Menu
           </button>
         </div>
       </div>
+    `;
 
-      <div class="mobile-drawer" id="mobileDrawer" hidden>
+    // Off-Canvas Backdrop + Slide-out Navigation Drawer (mounted to body for full-height stacking)
+    const oldBackdrop = document.getElementById("offcanvasBackdrop");
+    const oldDrawer = document.getElementById("mobileDrawer");
+    if (oldBackdrop) oldBackdrop.remove();
+    if (oldDrawer) oldDrawer.remove();
+
+    const backdrop = document.createElement("div");
+    backdrop.id = "offcanvasBackdrop";
+    backdrop.className = "offcanvas-backdrop";
+
+    const drawer = document.createElement("aside");
+    drawer.id = "mobileDrawer";
+    drawer.className = "mobile-drawer";
+    drawer.setAttribute("aria-label", "Mobile Navigation");
+    drawer.setAttribute("aria-hidden", "true");
+    drawer.innerHTML = `
+      <div class="offcanvas-header">
+        <a href="./index.html" class="brand-logo" aria-label="Yantra Hotels Home">
+          ${LOGO_SVG}
+          <span class="brand-wordmark-stack">
+            <span class="brand-wordmark-top">YANTRA</span>
+            <span class="brand-wordmark-sub">HOTELS</span>
+          </span>
+        </a>
+        <button type="button" class="offcanvas-close-btn" id="closeOffcanvasBtn" aria-label="Close Menu">&times;</button>
+      </div>
+
+      <div class="offcanvas-body">
         <ul class="mobile-nav-list">
           ${NAV_ITEMS.map(
             (item) => `
             <li>
               <a href="${item.href}" class="mobile-nav-link ${item.key === activeKey ? "active" : ""}">
-                ${item.label}
+                <span>${item.label}</span>
+                <span aria-hidden="true" style="opacity:0.45;">&rsaquo;</span>
               </a>
             </li>`
           ).join("")}
         </ul>
-        <div style="display:flex;flex-direction:column;gap:10px;">
+
+        <div class="offcanvas-footer">
           <button type="button" class="btn-outline-teal" id="mobileThemeToggleBtn" style="width:100%;">
             ${dark ? "Switch to Light Theme ☀" : "Switch to Dark Theme 🌙"}
           </button>
           <a href="./booking.html" class="btn-teal" style="width:100%;">Book A Stay / My Bookings (${bookingCount})</a>
+          <button type="button" class="btn-outline-teal" id="mobileDevInfoBtn" style="width:100%;">Developer Info (Rahul Kashyap)</button>
+          <a href="tel:+14805550103" style="text-align:center;font-weight:700;color:var(--teal);font-size:15px;padding-top:4px;">
+            ${window.YANTRA_CONFIG.phone}
+          </a>
         </div>
       </div>
     `;
 
+    document.body.appendChild(backdrop);
+    document.body.appendChild(drawer);
+
     const menuBtn = document.getElementById("mobileMenuBtn");
-    const drawer = document.getElementById("mobileDrawer");
-    if (menuBtn && drawer) {
-      menuBtn.addEventListener("click", () => {
-        const open = !drawer.hidden;
-        drawer.hidden = open;
-        menuBtn.setAttribute("aria-expanded", String(!open));
+    const closeBtn = document.getElementById("closeOffcanvasBtn");
+
+    function setOffcanvasOpen(open) {
+      drawer.classList.toggle("open", open);
+      backdrop.classList.toggle("open", open);
+      drawer.setAttribute("aria-hidden", String(!open));
+      if (menuBtn) menuBtn.setAttribute("aria-expanded", String(open));
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+
+    if (menuBtn) menuBtn.addEventListener("click", () => setOffcanvasOpen(true));
+    if (closeBtn) closeBtn.addEventListener("click", () => setOffcanvasOpen(false));
+    backdrop.addEventListener("click", () => setOffcanvasOpen(false));
+    drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOffcanvasOpen(false)));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && drawer.classList.contains("open")) setOffcanvasOpen(false);
+    });
+
+    const mobileDevBtn = document.getElementById("mobileDevInfoBtn");
+    if (mobileDevBtn) {
+      mobileDevBtn.addEventListener("click", () => {
+        setOffcanvasOpen(false);
+        openDeveloperPopup();
       });
     }
 
