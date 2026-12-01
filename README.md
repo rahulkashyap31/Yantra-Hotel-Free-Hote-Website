@@ -1,6 +1,6 @@
 # Yantra Hotels — Multi-Page Luxury Hotel & Booking Website Theme
 
-A complete, multi-page **Luxury Hotel & Resort Website** inspired by `https://ultra.realhomes.io/hotel`, featuring a fully functional client-side booking engine, live availability & double-booking prevention, dynamic rate calculator, promo codes, room comparison, and dedicated hospitality subpages.
+A complete, multi-page **Luxury Hotel & Resort Website**, featuring a fully functional client-side booking engine, live availability & double-booking prevention, dynamic rate calculator, promo codes, room comparison, and dedicated hospitality subpages.
 
 Built with pure HTML5, CSS3, and Vanilla JavaScript (zero build step required — works directly on **GitHub Pages** or any static host).
 
