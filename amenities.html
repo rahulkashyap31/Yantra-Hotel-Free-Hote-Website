@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amenities &amp; Dining — Yantra Hotels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+
+  <header id="siteHeader"></header>
+
+  <section class="page-hero" style="background-image: url('./assets/images/amenity-spa.jpg');">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="breadcrumb"><a href="./index.html">Home</a> <span>&rsaquo;</span> <span>Amenities &amp; Dining</span></div>
+      <h1 class="page-hero-title">Indulge in Luxurious Amenities</h1>
+      <p class="hero-subtitle" style="margin-bottom:0;">Hydrotherapy wellness, fine coastal dining, heated infinity pool, 24/7 fitness studio, and private cinema.</p>
+    </div>
+  </section>
+
+  <main class="section-pad">
+    <div class="container">
+      <div id="amenitiesShowcaseList" style="display:flex;flex-direction:column;gap:42px;margin-bottom:64px;"></div>
+
+      <!-- Quick Spa / Dining Table Reservation Card -->
+      <div class="detail-card" style="background:#F3F9F9;border-color:#CBE5E7;padding:34px;">
+        <div class="detail-layout" style="align-items:center;">
+          <div>
+            <h2 style="margin:0 0 10px;font-size:32px;">Reserve a Spa Ritual or Dining Table</h2>
+            <p style="margin:0;color:#5A6475;font-size:17px;">
+              Staying with us soon or dining locally? Request your preferred treatment slot or terrace table and receive instant confirmation.
+            </p>
+          </div>
+          <form id="amenityReserveForm" class="booking-form-grid">
+            <div class="field-box">
+              <label for="amService">Experience</label>
+              <select id="amService">
+                <option value="Spa & Hydrotherapy">Spa &amp; Hydrotherapy</option>
+                <option value="Terrace Fine Dining">Terrace Fine Dining</option>
+                <option value="Private Poolside Cabana">Private Poolside Cabana</option>
+                <option value="Private Cinema Screening">Private Cinema Screening</option>
+              </select>
+            </div>
+            <div class="field-box">
+              <label for="amDate">Preferred Date</label>
+              <input type="date" id="amDate" required />
+            </div>
+            <div class="field-box">
+              <label for="amName">Guest Name *</label>
+              <input type="text" id="amName" placeholder="Your name" required />
+            </div>
+            <div class="field-box">
+              <label for="amGuests">Guests</label>
+              <select id="amGuests">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="6">6 Guests</option>
+              </select>
+            </div>
+            <div class="field-box full">
+              <button type="submit" class="btn-teal" style="width:100%;">Confirm Experience Request</button>
+            </div>
+          </form>
+        </div>
+        <div id="amConfirmMsg" hidden style="margin-top:16px;padding:14px 18px;background:#D9EEE9;border-radius:8px;font-weight:600;color:#063336;"></div>
+      </div>
+    </div>
+  </main>
+
+  <section id="prefooterBanner"></section>
+  <footer id="siteFooter"></footer>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/booking.js"></script>
+  <script src="./js/shared.js"></script>
+  <script>
+    (function () {
+      const DATA = window.YANTRA_DATA;
+      const BOOK = window.YantraBooking;
+
+      window.YantraUI.initPage({ activeKey: "amenities", hasPrefooter: true });
+
+      document.getElementById("amenitiesShowcaseList").innerHTML = DATA.amenities
+        .map(
+          (am, idx) => `
+        <div class="detail-card" style="padding:0;overflow:hidden;display:grid;grid-template-columns:${idx % 2 === 0 ? "1fr 1.1fr" : "1.1fr 1fr"};">
+          <img src="${am.gallery[0]}" alt="${am.name}" style="width:100%;height:100%;min-height:290px;object-fit:cover;order:${idx % 2 === 0 ? 0 : 1};" />
+          <div style="padding:34px;display:flex;flex-direction:column;justify-content:center;">
+            <span style="color:#148992;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px;">${am.hours}</span>
+            <h2 style="margin:0 0 12px;font-size:32px;">${am.name}</h2>
+            <p style="margin:0 0 20px;color:#5A6475;font-size:17px;">${am.summary}</p>
+            <div><a href="#amenityReserveForm" class="btn-outline-teal">Request Reservation</a></div>
+          </div>
+        </div>`
+        )
+        .join("");
+
+      const defs = BOOK.getDefaultDates();
+      const dateEl = document.getElementById("amDate");
+      dateEl.min = defs.today;
+      dateEl.value = defs.checkIn;
+
+      document.getElementById("amenityReserveForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const ref = `YH-EXP-${String(Math.floor(1000 + Math.random() * 9000))}`;
+        const msgBox = document.getElementById("amConfirmMsg");
+        const service = document.getElementById("amService").value;
+        const name = document.getElementById("amName").value;
+        msgBox.textContent = `Confirmed (${ref}): ${service} requested for ${name} on ${BOOK.formatDisplayDate(dateEl.value)}. Our concierge will greet you at reception.`;
+        msgBox.hidden = false;
+        e.target.reset();
+        dateEl.value = defs.checkIn;
+      });
+    })();
+  </script>
+</body>
+</html>

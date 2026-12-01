@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Yantra Hotels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+
+  <header id="siteHeader"></header>
+
+  <section class="page-hero" style="background-image: url('./assets/images/amenity-dining.jpg');">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="breadcrumb"><a href="./index.html">Home</a> <span>&rsaquo;</span> <span>Contact</span></div>
+      <h1 class="page-hero-title">Get In Touch Today For Your Dream Stay</h1>
+      <p class="hero-subtitle" style="margin-bottom:0;">24/7 Concierge, private group events, airport transfers, and tailored suite inquiries.</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="section-pad">
+      <div class="container">
+        <div class="stats-grid" id="contactStatsGrid" style="margin-bottom:54px;"></div>
+
+        <div class="detail-layout">
+          <div class="detail-card" style="padding:34px;">
+            <h2 style="margin:0 0 8px;font-size:34px;">We Are Here For You.</h2>
+            <p style="margin:0 0 24px;color:#5A6475;">Send us a message and our concierge team will reply promptly with tailored availability.</p>
+
+            <form id="hotelContactForm" class="booking-form-grid">
+              <div class="field-box">
+                <label for="cName">Your Name *</label>
+                <input type="text" id="cName" placeholder="Full name" required />
+              </div>
+              <div class="field-box">
+                <label for="cEmail">Email Address *</label>
+                <input type="email" id="cEmail" placeholder="you@example.com" required />
+              </div>
+              <div class="field-box">
+                <label for="cPhone">Phone / WhatsApp *</label>
+                <input type="tel" id="cPhone" placeholder="Mobile number" required />
+              </div>
+              <div class="field-box">
+                <label for="cTopic">Inquiry Topic</label>
+                <select id="cTopic">
+                  <option value="Suite Reservation">Suite Reservation</option>
+                  <option value="Group & Wedding Events">Group &amp; Wedding Events</option>
+                  <option value="Spa & Dining Table">Spa &amp; Dining Table</option>
+                  <option value="Airport Transfer">Airport Transfer</option>
+                </select>
+              </div>
+              <div class="field-box full">
+                <label for="cMsg">Message *</label>
+                <textarea id="cMsg" rows="4" placeholder="How may our concierge assist you?" required></textarea>
+              </div>
+              <div class="field-box full">
+                <button type="submit" class="btn-teal" style="width:100%;height:50px;">Send Message to Concierge</button>
+              </div>
+            </form>
+
+            <div id="contactSuccessBox" hidden style="margin-top:18px;padding:16px 18px;background:#D9EEE9;border-radius:8px;color:#063336;"></div>
+          </div>
+
+          <aside>
+            <div class="detail-card" style="background:#148992;color:#FFFFFF;border:none;">
+              <h3 style="margin:0 0 14px;font-size:26px;">Contact Concierge</h3>
+              <p style="margin:0 0 18px;opacity:0.92;">Direct reservations desk &amp; VIP hospitality support available daily.</p>
+              <div style="margin-bottom:14px;">
+                <small style="opacity:0.8;display:block;">Address</small>
+                <strong>1889 NW 79th St, Coral Gables, Miami, FL 33134</strong>
+              </div>
+              <div style="margin-bottom:14px;">
+                <small style="opacity:0.8;display:block;">Phone</small>
+                <strong>(480) 555-0103</strong>
+              </div>
+              <div style="margin-bottom:18px;">
+                <small style="opacity:0.8;display:block;">Email</small>
+                <strong>concierge@yantrahotels.com</strong>
+              </div>
+              <a href="./booking.html" class="btn-teal" style="background:#07152D;width:100%;">Go to Instant Booking</a>
+            </div>
+
+            <div class="nearby-map-panel" style="min-height:280px;border-radius:10px;">
+              <div class="map-grid-lines"></div>
+              <div class="map-road h1"></div>
+              <div class="map-road v1"></div>
+              <div class="map-infowindow">
+                <div class="map-pin-badge">&#9906;</div>
+                <strong>Yantra Hotels Flagship</strong>
+                <div style="font-size:13px;color:#5A6475;">Coral Gables &middot; 9.2 KM from MIA Airport</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section id="prefooterBanner"></section>
+  <footer id="siteFooter"></footer>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/booking.js"></script>
+  <script src="./js/shared.js"></script>
+  <script>
+    (function () {
+      const DATA = window.YANTRA_DATA;
+      const BOOK = window.YantraBooking;
+      window.YantraUI.initPage({ activeKey: "contact", hasPrefooter: true });
+
+      document.getElementById("contactStatsGrid").innerHTML = DATA.stats
+        .map(
+          (s) => `
+        <div class="stat-card" style="background-color:${s.bg};">
+          <div class="stat-icon-circle">&#10022;</div>
+          <div>
+            <div class="stat-value">${s.value}</div>
+            <div class="stat-label">${s.label}</div>
+          </div>
+        </div>`
+        )
+        .join("");
+
+      document.getElementById("hotelContactForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const ticket = `YH-MSG-${String(Math.floor(1000 + Math.random() * 9000))}`;
+        const name = document.getElementById("cName").value.trim();
+        const topic = document.getElementById("cTopic").value;
+        const msg = document.getElementById("cMsg").value.trim();
+        const waUrl = BOOK.buildWhatsAppLink(
+          `Hello Yantra Hotels Concierge! Ticket ${ticket}\nTopic: ${topic}\nFrom: ${name}\nMessage: ${msg}`
+        );
+
+        const box = document.getElementById("contactSuccessBox");
+        box.innerHTML = `
+          <strong>Thank you, ${name}!</strong> Your inquiry (<strong>${ticket}</strong>) has been logged for our ${topic} team.
+          <div style="margin-top:10px;">
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-teal" style="padding:8px 14px;font-size:13px;">Also Send via WhatsApp &rarr;</a>
+          </div>
+        `;
+        box.hidden = false;
+        e.target.reset();
+        window.YantraUI.showToast(`Inquiry ${ticket} received!`);
+      });
+    })();
+  </script>
+</body>
+</html>

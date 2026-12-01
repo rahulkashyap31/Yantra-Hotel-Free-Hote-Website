@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yantra Hotels — Luxury Accommodation, Suites &amp; Resort Booking</title>
+  <meta name="description" content="Discover the art of luxury accommodation at Yantra Hotels. Book bespoke suites, spa retreats, fine dining, and coastal getaways directly online." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,300;0,400;0,600;0,700;0,900;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+
+  <header id="siteHeader"></header>
+
+  <main>
+    <!-- ==================== HERO & BOOKING SEARCH BAR ==================== -->
+    <section class="hero-section" style="background-image: url('./assets/images/hero-hotel.jpg');">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <h1 class="hero-title">Discover the art of luxury accommodation</h1>
+        <p class="hero-subtitle">
+          Experience timeless sanctuary, private courtyard suites, curated coastal dining, and seamless direct reservations at Yantra Hotels.
+        </p>
+
+        <form class="hero-search-bar" id="heroBookingSearch">
+          <div class="search-control">
+            <label for="hsLocation">Location</label>
+            <select id="hsLocation">
+              <option value="all">Where are you going ?</option>
+              <option value="Coral Gables">Coral Gables</option>
+              <option value="Miami">Miami</option>
+              <option value="Doral">Doral</option>
+              <option value="Little Havana">Little Havana</option>
+            </select>
+          </div>
+
+          <div class="search-control">
+            <label for="hsCheckIn">Check In</label>
+            <input type="date" id="hsCheckIn" required />
+          </div>
+
+          <div class="search-control">
+            <label for="hsCheckOut">Check Out</label>
+            <input type="date" id="hsCheckOut" required />
+          </div>
+
+          <div class="search-control">
+            <label>Guests</label>
+            <button type="button" class="guest-toggle-btn" id="guestToggleBtn" aria-expanded="false">
+              <span id="guestSummaryLabel">2 Adults - 0 Children - 0 Infants</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+
+            <div class="guest-popover" id="guestPopover" hidden>
+              <div class="guest-row">
+                <div>
+                  <div class="guest-row-title">Adults</div>
+                  <div class="guest-row-sub">Ages 13 or above</div>
+                </div>
+                <div class="stepper">
+                  <button type="button" data-guest-step="adults:-1">-</button>
+                  <span id="countAdults">2</span>
+                  <button type="button" data-guest-step="adults:1">+</button>
+                </div>
+              </div>
+              <div class="guest-row">
+                <div>
+                  <div class="guest-row-title">Children</div>
+                  <div class="guest-row-sub">Ages 2 – 12</div>
+                </div>
+                <div class="stepper">
+                  <button type="button" data-guest-step="children:-1">-</button>
+                  <span id="countChildren">0</span>
+                  <button type="button" data-guest-step="children:1">+</button>
+                </div>
+              </div>
+              <div class="guest-row">
+                <div>
+                  <div class="guest-row-title">Infants</div>
+                  <div class="guest-row-sub">Under 2 years</div>
+                </div>
+                <div class="stepper">
+                  <button type="button" data-guest-step="infants:-1">-</button>
+                  <span id="countInfants">0</span>
+                  <button type="button" data-guest-step="infants:1">+</button>
+                </div>
+              </div>
+              <button type="button" class="btn-teal" id="closeGuestPopover" style="width:100%;margin-top:10px;padding:9px;font-size:14px;">Done</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-teal hero-search-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Search
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT INTRO + COLLAGE + KPI STATS ==================== -->
+    <section class="section-pad">
+      <div class="container">
+        <div class="intro-grid">
+          <div>
+            <h2 class="section-title">Where hospitality meets your dreams</h2>
+            <p class="section-lead" style="margin-bottom: 28px;">
+              At Yantra Hotels, every arrival begins with unhurried elegance. From sunlit coastal suites and Ayurvedic stone hydrotherapy to farm-to-table terrace dining, we craft stays you will remember long after check-out.
+            </p>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;">
+              <a href="./about.html" class="btn-teal">Know More</a>
+              <a href="./rooms.html" class="btn-outline-teal">Explore All Suites</a>
+            </div>
+          </div>
+
+          <div class="intro-collage">
+            <span class="signature-badge">Yantra Hotels</span>
+            <div class="collage-photo tall">
+              <img src="./assets/images/suite-presidential.jpg" alt="Yantra Presidential Lounge" />
+            </div>
+            <div class="collage-photo offset">
+              <img src="./assets/images/amenity-spa.jpg" alt="Yantra Wellness Sanctuary" />
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="homeStatsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURED SUITES CAROUSEL ==================== -->
+    <section class="section-pad suites-section">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-title">Immerse yourself in our featured suites</h2>
+            <p class="section-lead">Thoughtfully proportioned residences featuring private terraces, 5G fiber, and bespoke concierge care.</p>
+          </div>
+          <div class="carousel-arrows">
+            <button type="button" class="arrow-square-btn" id="suitesPrev" aria-label="Previous featured suite">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button type="button" class="arrow-square-btn" id="suitesNext" aria-label="Next featured suite">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="featuredSuitesTrack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== AMENITIES TABBED SHOWCASE ==================== -->
+    <section class="section-pad">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-title">Indulge in a suite of luxurious amenities</h2>
+            <p class="section-lead">Pamper yourself with restorative wellness, artisan gastronomy, and private leisure spaces designed for serene stays.</p>
+          </div>
+          <div class="carousel-arrows">
+            <button type="button" class="arrow-square-btn" id="amenityPrev" aria-label="Previous amenity">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button type="button" class="arrow-square-btn" id="amenityNext" aria-label="Next amenity">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="amenity-tabs" id="amenityTabs"></div>
+        <div class="amenity-masonry" id="amenityMasonry"></div>
+        <div class="amenity-summary-caption" id="amenitySummaryCaption"></div>
+      </div>
+    </section>
+
+    <!-- ==================== EXQUISITE ROOM LISTINGS ==================== -->
+    <section class="section-pad" style="padding-top: 20px;">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-title">Our exquisite room listings await</h2>
+            <p class="section-lead">Select your room, inspect live date availability, and confirm your stay directly with instant rate guarantees.</p>
+          </div>
+          <a href="./rooms.html" class="btn-outline-teal">View All Rooms</a>
+        </div>
+
+        <div class="rooms-grid" id="homeRoomsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== GUEST TESTIMONIALS ==================== -->
+    <section class="section-pad testimonials-section">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-title">Every stay has a story</h2>
+            <p class="section-lead">Reflections from guests who made Yantra Hotels their sanctuary away from home.</p>
+          </div>
+        </div>
+
+        <div class="testimonials-grid" id="homeTestimonialsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SPECIAL OFFERS ==================== -->
+    <section class="section-pad">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-title">Indulge in Luxury for Less with Our Special Offers</h2>
+            <p class="section-lead">Unlock seasonal savings on extended escapes, family suites, and weekend retreats.</p>
+          </div>
+          <a href="./offers.html" class="btn-outline-teal">All Packages</a>
+        </div>
+
+        <div class="offers-grid" id="homeOffersGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== DISTANCES / WHAT'S NEARBY ==================== -->
+    <section class="section-pad" style="padding-top: 10px;">
+      <div class="container">
+        <div class="nearby-card">
+          <div class="nearby-left">
+            <div class="nearby-eyebrow">Distances</div>
+            <h2 class="nearby-title">What’s nearby</h2>
+            <div class="nearby-list" id="nearbyDistancesList"></div>
+          </div>
+
+          <div class="nearby-map-panel">
+            <div class="map-grid-lines"></div>
+            <div class="map-road h1"></div>
+            <div class="map-road h2"></div>
+            <div class="map-road v1"></div>
+            <div class="map-road v2"></div>
+            <div class="map-infowindow">
+              <div class="map-pin-badge">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <strong style="font-size:18px;display:block;margin-bottom:4px;">Yantra Hotels</strong>
+              <span style="font-size:14px;color:#5A6475;display:block;margin-bottom:12px;">1889 NW 79th St, Coral Gables, Miami, FL</span>
+              <a href="./contact.html" class="btn-teal" style="padding:8px 16px;font-size:14px;">Get Directions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section id="prefooterBanner"></section>
+  <footer id="siteFooter"></footer>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/booking.js"></script>
+  <script src="./js/shared.js"></script>
+  <script>
+    (function () {
+      const DATA = window.YANTRA_DATA;
+      const BOOK = window.YantraBooking;
+
+      window.YantraUI.initPage({ activeKey: "home", hasPrefooter: true });
+
+      // 1. Hero Search Bar Date & Guest Steppers
+      const defs = BOOK.getDefaultDates();
+      const hsIn = document.getElementById("hsCheckIn");
+      const hsOut = document.getElementById("hsCheckOut");
+      hsIn.min = defs.today;
+      hsIn.value = defs.checkIn;
+      hsOut.min = defs.checkIn;
+      hsOut.value = defs.checkOut;
+
+      hsIn.addEventListener("change", () => {
+        if (hsOut.value <= hsIn.value) {
+          const dt = BOOK.parseYMD(hsIn.value);
+          if (dt) {
+            dt.setDate(dt.getDate() + 1);
+            hsOut.value = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+          }
+        }
+        hsOut.min = hsIn.value;
+      });
+
+      const guestCounts = { adults: 2, children: 0, infants: 0 };
+      const popover = document.getElementById("guestPopover");
+      const toggleBtn = document.getElementById("guestToggleBtn");
+
+      function updateGuestLabel() {
+        document.getElementById("countAdults").textContent = guestCounts.adults;
+        document.getElementById("countChildren").textContent = guestCounts.children;
+        document.getElementById("countInfants").textContent = guestCounts.infants;
+        document.getElementById("guestSummaryLabel").textContent =
+          `${guestCounts.adults} Adults - ${guestCounts.children} Children - ${guestCounts.infants} Infants`;
+      }
+
+      toggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        popover.hidden = !popover.hidden;
+        toggleBtn.setAttribute("aria-expanded", String(!popover.hidden));
+      });
+      document.getElementById("closeGuestPopover").addEventListener("click", () => {
+        popover.hidden = true;
+        toggleBtn.setAttribute("aria-expanded", "false");
+      });
+      document.addEventListener("click", (e) => {
+        if (!popover.hidden && !popover.contains(e.target) && e.target !== toggleBtn) {
+          popover.hidden = true;
+        }
+      });
+
+      document.querySelectorAll("[data-guest-step]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [key, deltaStr] = btn.getAttribute("data-guest-step").split(":");
+          const delta = Number(deltaStr);
+          const min = key === "adults" ? 1 : 0;
+          guestCounts[key] = Math.max(min, Math.min(8, guestCounts[key] + delta));
+          updateGuestLabel();
+        });
+      });
+
+      document.getElementById("heroBookingSearch").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const params = new URLSearchParams({
+          location: document.getElementById("hsLocation").value,
+          checkIn: hsIn.value,
+          checkOut: hsOut.value,
+          adults: guestCounts.adults,
+          children: guestCounts.children,
+          infants: guestCounts.infants
+        });
+        window.location.href = `./rooms.html?${params.toString()}`;
+      });
+
+      // 2. KPI Stat Cards
+      const statIcons = {
+        users: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+        staff: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+        map: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+        bed: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>`
+      };
+      document.getElementById("homeStatsGrid").innerHTML = DATA.stats
+        .map(
+          (s) => `
+        <div class="stat-card" style="background-color:${s.bg};">
+          <div class="stat-icon-circle">${statIcons[s.icon]}</div>
+          <div>
+            <div class="stat-value">${s.value}</div>
+            <div class="stat-label">${s.label}</div>
+          </div>
+        </div>`
+        )
+        .join("");
+
+      // 3. Featured Suites Carousel
+      const suites = DATA.rooms.filter((r) => r.featured);
+      const suitesTrack = document.getElementById("featuredSuitesTrack");
+      let suiteIndex = 0;
+
+      function renderFeaturedSuites() {
+        const favs = BOOK.getFavorites();
+        const comps = BOOK.getCompareList();
+        suitesTrack.innerHTML = suites
+          .map(
+            (r) => `
+          <article class="suite-card" data-suite-id="${r.id}">
+            <img src="${r.images[0]}" alt="${r.title}" loading="lazy" />
+            <div class="card-top-bar">
+              <div class="media-pills">
+                <span class="media-pill">📷 ${r.photoCount}</span>
+                <span class="media-pill">▶ ${r.videoCount}</span>
+              </div>
+              <div class="action-circle-group">
+                <button type="button" class="circle-action-btn ${favs.includes(r.id) ? "active" : ""}" data-fav="${r.id}" title="Add to Favorites" aria-label="Favorite ${r.title}">&hearts;</button>
+                <button type="button" class="circle-action-btn ${comps.includes(r.id) ? "active" : ""}" data-comp="${r.id}" title="Compare Suite" aria-label="Compare ${r.title}">&#8644;</button>
+              </div>
+            </div>
+            <div class="suite-glass-panel">
+              <div class="suite-title-row">
+                <h3 class="suite-title">${r.title}</h3>
+                <span class="suite-price-tag">$${r.price}<small style="font-size:13px;font-weight:400;color:#5A6475;">/night</small></span>
+              </div>
+              <p class="suite-excerpt">${r.shortDesc}</p>
+              <div class="suite-meta-row">
+                <span class="rating-pill">&#9733; ${r.rating.toFixed(1)}</span>
+                ${r.highlights.map((h) => `<span>&bull; ${h}</span>`).join("")}
+              </div>
+            </div>
+          </article>`
+          )
+          .join("");
+
+        suitesTrack.querySelectorAll(".suite-card").forEach((card) => {
+          card.addEventListener("click", (e) => {
+            if (e.target.closest("[data-fav]") || e.target.closest("[data-comp]")) return;
+            window.location.href = `./room-detail.html?id=${card.getAttribute("data-suite-id")}`;
+          });
+        });
+
+        bindCardActionButtons(suitesTrack);
+      }
+
+      function updateSuiteSlide() {
+        const cards = suitesTrack.querySelectorAll(".suite-card");
+        if (!cards.length) return;
+        const visible = window.innerWidth <= 767 ? 1 : 2;
+        const max = Math.max(0, cards.length - visible);
+        if (suiteIndex > max) suiteIndex = 0;
+        if (suiteIndex < 0) suiteIndex = max;
+        const w = cards[0].getBoundingClientRect().width;
+        suitesTrack.style.transform = `translateX(-${suiteIndex * (w + 24)}px)`;
+      }
+
+      document.getElementById("suitesPrev").addEventListener("click", () => { suiteIndex--; updateSuiteSlide(); });
+      document.getElementById("suitesNext").addEventListener("click", () => { suiteIndex++; updateSuiteSlide(); });
+      window.addEventListener("resize", updateSuiteSlide);
+      renderFeaturedSuites();
+
+      // 4. Amenities Tabbed Showcase
+      let activeAmenityIdx = 0;
+      const amenityIcons = {
+        spa: "✦",
+        dining: "♨",
+        pool: "≈",
+        gym: "◈",
+        cinema: "▶"
+      };
+
+      function renderAmenitiesShowcase() {
+        const tabsWrap = document.getElementById("amenityTabs");
+        const masonry = document.getElementById("amenityMasonry");
+        const caption = document.getElementById("amenitySummaryCaption");
+        const active = DATA.amenities[activeAmenityIdx];
+
+        tabsWrap.innerHTML = DATA.amenities
+          .map(
+            (am, i) => `
+          <button type="button" class="amenity-tab ${i === activeAmenityIdx ? "active" : ""}" data-amenity-idx="${i}">
+            <span style="font-size:22px;line-height:1;">${amenityIcons[am.icon] || "✦"}</span>
+            <div>
+              <div class="amenity-tab-title">${am.name}</div>
+              <div class="amenity-tab-sub">${am.hours.split("·")[0].trim()}</div>
+            </div>
+          </button>`
+          )
+          .join("");
+
+        masonry.innerHTML = `
+          <div class="amenity-photo-box"><img src="${active.gallery[0]}" alt="${active.name} 1" /></div>
+          <div class="amenity-col-stack">
+            <div class="amenity-photo-box"><img src="${active.gallery[1]}" alt="${active.name} 2" /></div>
+            <div class="amenity-photo-box"><img src="${active.gallery[2]}" alt="${active.name} 3" /></div>
+          </div>
+          <div class="amenity-photo-box"><img src="${active.gallery[3]}" alt="${active.name} 4" /></div>
+        `;
+
+        caption.innerHTML = `
+          <div>
+            <strong style="font-size:17px;">${active.name} (${active.hours})</strong>
+            <div style="color:#5A6475;font-size:15px;">${active.summary}</div>
+          </div>
+          <a href="./amenities.html" class="btn-teal" style="padding:10px 18px;font-size:14px;">Explore All Amenities</a>
+        `;
+
+        tabsWrap.querySelectorAll("[data-amenity-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeAmenityIdx = Number(btn.getAttribute("data-amenity-idx"));
+            renderAmenitiesShowcase();
+          });
+        });
+      }
+
+      document.getElementById("amenityPrev").addEventListener("click", () => {
+        activeAmenityIdx = (activeAmenityIdx - 1 + DATA.amenities.length) % DATA.amenities.length;
+        renderAmenitiesShowcase();
+      });
+      document.getElementById("amenityNext").addEventListener("click", () => {
+        activeAmenityIdx = (activeAmenityIdx + 1) % DATA.amenities.length;
+        renderAmenitiesShowcase();
+      });
+      renderAmenitiesShowcase();
+
+      // 5. Exquisite Room Listings Grid (3 curated cards including Twin & Deluxe)
+      function renderHomeRooms() {
+        const favs = BOOK.getFavorites();
+        const comps = BOOK.getCompareList();
+        const pick = [
+          DATA.rooms.find((r) => r.id === "twin-room"),
+          DATA.rooms.find((r) => r.id === "deluxe-room"),
+          DATA.rooms.find((r) => r.id === "family-suite")
+        ].filter(Boolean);
+
+        const wrap = document.getElementById("homeRoomsGrid");
+        wrap.innerHTML = pick
+          .map(
+            (r) => `
+          <article class="room-card">
+            <div class="room-card-media">
+              <img src="${r.images[0]}" alt="${r.title}" loading="lazy" />
+              <div class="price-badge-top">$${r.price} <small>/ night</small></div>
+              <div class="room-media-bottom">
+                <span class="media-pill">📷 ${r.photoCount}</span>
+                <div class="action-circle-group">
+                  <button type="button" class="circle-action-btn ${favs.includes(r.id) ? "active" : ""}" data-fav="${r.id}" title="Favorite">&hearts;</button>
+                  <button type="button" class="circle-action-btn ${comps.includes(r.id) ? "active" : ""}" data-comp="${r.id}" title="Compare">&#8644;</button>
+                </div>
+              </div>
+            </div>
+            <div class="room-card-body">
+              <div class="room-card-loc">${r.location} &middot; ${r.size}</div>
+              <h3 class="room-card-title">${r.title}</h3>
+              <p class="room-card-desc">${r.shortDesc}</p>
+              <div class="room-card-footer">
+                <a href="./room-detail.html?id=${r.id}" class="btn-card-book">Check Availability</a>
+                <span class="rating-pill">&#9733; ${r.rating.toFixed(1)}</span>
+              </div>
+            </div>
+          </article>`
+          )
+          .join("");
+
+        bindCardActionButtons(wrap);
+      }
+
+      function bindCardActionButtons(scope) {
+        scope.querySelectorAll("[data-fav]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute("data-fav");
+            const list = BOOK.toggleFavorite(id);
+            const active = list.includes(id);
+            document.querySelectorAll(`[data-fav="${id}"]`).forEach((b) => b.classList.toggle("active", active));
+            window.YantraUI.showToast(active ? "Saved to your favorite suites." : "Removed from favorites.");
+          });
+        });
+
+        scope.querySelectorAll("[data-comp]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute("data-comp");
+            const list = BOOK.toggleCompare(id);
+            const active = list.includes(id);
+            document.querySelectorAll("[data-comp]").forEach((b) => {
+              b.classList.toggle("active", list.includes(b.getAttribute("data-comp")));
+            });
+            window.YantraUI.updateHeaderBadges();
+            window.YantraUI.showToast(active ? "Added to room comparison." : "Removed from comparison.");
+          });
+        });
+      }
+
+      renderHomeRooms();
+
+      // 6. Testimonials
+      document.getElementById("homeTestimonialsGrid").innerHTML = DATA.testimonials
+        .map(
+          (t) => `
+        <article class="testimonial-card">
+          <p class="testimonial-quote">&ldquo;${t.quote}&rdquo;</p>
+          <div class="testimonial-person">
+            <div class="avatar-circle" style="background:${t.color};">${t.initials}</div>
+            <div>
+              <div class="person-name">${t.name}</div>
+              <div class="person-country">${t.country}</div>
+            </div>
+          </div>
+        </article>`
+        )
+        .join("");
+
+      // 7. Special Offers (Top 2 matching demo)
+      document.getElementById("homeOffersGrid").innerHTML = DATA.offers
+        .slice(0, 2)
+        .map(
+          (o) => `
+        <a href="./booking.html?offer=${o.code}" class="offer-card">
+          <img src="${o.image}" alt="${o.title}" loading="lazy" />
+          <div class="offer-badge-circle">${o.discountText}</div>
+          <div class="offer-content">
+            <h3 class="offer-title">${o.title}</h3>
+            <p class="offer-sub">${o.subtitle}</p>
+            <span class="btn-teal" style="padding:10px 18px;font-size:14px;">Claim Offer (${o.code}) &rarr;</span>
+          </div>
+        </a>`
+        )
+        .join("");
+
+      // 8. Nearby Distances
+      document.getElementById("nearbyDistancesList").innerHTML = DATA.nearbyDistances
+        .map(
+          (d) => `
+        <div class="nearby-item">
+          <div class="nearby-place">${d.place}</div>
+          <div class="nearby-dist">${d.distance}</div>
+        </div>`
+        )
+        .join("");
+    })();
+  </script>
+</body>
+</html>

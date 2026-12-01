@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rooms &amp; Suites — Yantra Hotels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+
+  <header id="siteHeader"></header>
+
+  <section class="page-hero" style="background-image: url('./assets/images/suite-presidential.jpg');">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="breadcrumb"><a href="./index.html">Home</a> <span>&rsaquo;</span> <span>Rooms &amp; Suites</span></div>
+      <h1 class="page-hero-title">Discover Your Home Away From Home</h1>
+      <p class="hero-subtitle" style="margin-bottom:0;">Filter by dates, suite category, or location and inspect real-time availability.</p>
+    </div>
+  </section>
+
+  <main class="section-pad" style="padding-top:52px;">
+    <div class="container">
+
+      <!-- Search & Availability Filter Bar -->
+      <div class="filter-toolbar">
+        <div class="filter-controls">
+          <select id="filterLocation" aria-label="Filter by location">
+            <option value="all">All Locations</option>
+            <option value="Coral Gables">Coral Gables</option>
+            <option value="Miami">Miami</option>
+          </select>
+
+          <select id="filterCategory" aria-label="Filter by room type">
+            <option value="all">All Room Types</option>
+            <option value="Suite">Suites</option>
+            <option value="Studio">Studios</option>
+            <option value="Room">Deluxe Rooms</option>
+            <option value="Twin">Twin Rooms</option>
+          </select>
+
+          <input type="date" id="filterCheckIn" aria-label="Check-in date" />
+          <input type="date" id="filterCheckOut" aria-label="Check-out date" />
+
+          <select id="filterGuests" aria-label="Guest count">
+            <option value="1">1+ Guests</option>
+            <option value="2">2+ Guests</option>
+            <option value="3">3+ Guests</option>
+            <option value="4">4+ Guests</option>
+          </select>
+        </div>
+
+        <div class="filter-controls">
+          <span id="resultsCountLabel" style="font-weight:700;color:#148992;"></span>
+          <select id="sortOrder" aria-label="Sort rooms">
+            <option value="default">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating-desc">Highest Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="rooms-grid" id="catalogRoomsGrid"></div>
+    </div>
+  </main>
+
+  <section id="prefooterBanner"></section>
+  <footer id="siteFooter"></footer>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/booking.js"></script>
+  <script src="./js/shared.js"></script>
+  <script>
+    (function () {
+      const DATA = window.YANTRA_DATA;
+      const BOOK = window.YantraBooking;
+
+      window.YantraUI.initPage({ activeKey: "rooms", hasPrefooter: true });
+
+      const params = new URLSearchParams(window.location.search);
+      const defs = BOOK.getDefaultDates();
+
+      const locEl = document.getElementById("filterLocation");
+      const catEl = document.getElementById("filterCategory");
+      const inEl = document.getElementById("filterCheckIn");
+      const outEl = document.getElementById("filterCheckOut");
+      const guestsEl = document.getElementById("filterGuests");
+      const sortEl = document.getElementById("sortOrder");
+
+      inEl.min = defs.today;
+      inEl.value = params.get("checkIn") || defs.checkIn;
+      outEl.min = inEl.value;
+      outEl.value = params.get("checkOut") || defs.checkOut;
+
+      if (params.get("location") && params.get("location") !== "all") {
+        locEl.value = params.get("location");
+      }
+      const totalGuests = Number(params.get("adults") || 0) + Number(params.get("children") || 0);
+      if (totalGuests >= 1 && totalGuests <= 4) {
+        guestsEl.value = String(totalGuests);
+      }
+
+      inEl.addEventListener("change", () => {
+        if (outEl.value <= inEl.value) {
+          const dt = BOOK.parseYMD(inEl.value);
+          if (dt) {
+            dt.setDate(dt.getDate() + 1);
+            outEl.value = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+          }
+        }
+        outEl.min = inEl.value;
+        renderCatalog();
+      });
+
+      [locEl, catEl, outEl, guestsEl, sortEl].forEach((el) => {
+        el.addEventListener("change", renderCatalog);
+      });
+
+      function renderCatalog() {
+        const minGuests = Number(guestsEl.value);
+        let list = DATA.rooms.filter((r) => {
+          const okLoc = locEl.value === "all" || r.location === locEl.value;
+          const okCat = catEl.value === "all" || r.category === catEl.value;
+          const okCap = (r.maxAdults + r.maxChildren) >= minGuests;
+          return okLoc && okCat && okCap;
+        });
+
+        if (sortEl.value === "price-asc") list.sort((a, b) => a.price - b.price);
+        else if (sortEl.value === "price-desc") list.sort((a, b) => b.price - a.price);
+        else if (sortEl.value === "rating-desc") list.sort((a, b) => b.rating - a.rating);
+
+        const nights = BOOK.calculateNights(inEl.value, outEl.value);
+        document.getElementById("resultsCountLabel").textContent =
+          `${list.length} Suite${list.length === 1 ? "" : "s"} · ${nights > 0 ? nights + " Night" + (nights > 1 ? "s" : "") : "Invalid Dates"}`;
+
+        const favs = BOOK.getFavorites();
+        const comps = BOOK.getCompareList();
+        const grid = document.getElementById("catalogRoomsGrid");
+
+        if (list.length === 0) {
+          grid.innerHTML = `
+            <div style="grid-column:1/-1;text-align:center;padding:48px;background:#F3F9F9;border-radius:10px;">
+              <h3>No suites matched those filters</h3>
+              <p style="color:#5A6475;">Try expanding your location or room type selection.</p>
+              <button type="button" class="btn-teal" id="resetCatalogBtn">Reset Filters</button>
+            </div>`;
+          document.getElementById("resetCatalogBtn").addEventListener("click", () => {
+            locEl.value = "all";
+            catEl.value = "all";
+            guestsEl.value = "1";
+            renderCatalog();
+          });
+          return;
+        }
+
+        const qs = new URLSearchParams({
+          checkIn: inEl.value,
+          checkOut: outEl.value,
+          adults: guestsEl.value
+        }).toString();
+
+        grid.innerHTML = list
+          .map((r) => {
+            const avail = BOOK.isRoomAvailable(r.id, inEl.value, outEl.value);
+            return `
+            <article class="room-card">
+              <div class="room-card-media">
+                <img src="${r.images[0]}" alt="${r.title}" loading="lazy" />
+                <div class="price-badge-top">$${r.price} <small>/ night</small></div>
+                <div class="room-media-bottom">
+                  <span class="media-pill" style="background:${avail.available ? "rgba(20,137,146,0.9)" : "rgba(155,28,28,0.88)"};">
+                    ${avail.available ? "Available" : "Reserved"}
+                  </span>
+                  <div class="action-circle-group">
+                    <button type="button" class="circle-action-btn ${favs.includes(r.id) ? "active" : ""}" data-fav="${r.id}" title="Favorite">&hearts;</button>
+                    <button type="button" class="circle-action-btn ${comps.includes(r.id) ? "active" : ""}" data-comp="${r.id}" title="Compare">&#8644;</button>
+                  </div>
+                </div>
+              </div>
+              <div class="room-card-body">
+                <div class="room-card-loc">${r.location} &middot; ${r.beds} &middot; ${r.size}</div>
+                <h3 class="room-card-title">${r.title}</h3>
+                <p class="room-card-desc">${r.shortDesc}</p>
+                <div class="room-card-footer">
+                  <a href="./room-detail.html?id=${r.id}&${qs}" class="btn-card-book">${avail.available ? "Book Suite" : "View Dates"}</a>
+                  <span class="rating-pill">&#9733; ${r.rating.toFixed(1)}</span>
+                </div>
+              </div>
+            </article>`;
+          })
+          .join("");
+
+        grid.querySelectorAll("[data-fav]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-fav");
+            const l = BOOK.toggleFavorite(id);
+            btn.classList.toggle("active", l.includes(id));
+            window.YantraUI.showToast(l.includes(id) ? "Saved to favorites." : "Removed from favorites.");
+          });
+        });
+
+        grid.querySelectorAll("[data-comp]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-comp");
+            const l = BOOK.toggleCompare(id);
+            grid.querySelectorAll("[data-comp]").forEach((b) => {
+              b.classList.toggle("active", l.includes(b.getAttribute("data-comp")));
+            });
+            window.YantraUI.updateHeaderBadges();
+            window.YantraUI.showToast(l.includes(id) ? "Added to comparison." : "Removed from comparison.");
+          });
+        });
+      }
+
+      renderCatalog();
+    })();
+  </script>
+</body>
+</html>

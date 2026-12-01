@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frequently Asked Questions — Yantra Hotels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+
+  <header id="siteHeader"></header>
+
+  <section class="page-hero" style="background-image: url('./assets/images/room-deluxe.jpg');">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="breadcrumb"><a href="./index.html">Home</a> <span>&rsaquo;</span> <span>FAQs</span></div>
+      <h1 class="page-hero-title">Frequently Asked Questions</h1>
+      <p class="hero-subtitle" style="margin-bottom:0;">Everything you need to know before checking in at Yantra Hotels.</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="section-pad">
+      <div class="container" style="max-width:920px;">
+        <div class="filter-toolbar" style="margin-bottom:28px;">
+          <input type="text" id="faqSearch" placeholder="Search questions..." style="flex:1;min-width:220px;padding:10px 14px;border:1px solid #E2E6EC;border-radius:8px;" />
+          <div class="filter-controls" id="faqCatBtns">
+            <button type="button" class="btn-teal" data-faq-cat="All" style="padding:9px 16px;font-size:14px;">All</button>
+            <button type="button" class="btn-outline-teal" data-faq-cat="Reservations" style="padding:9px 16px;font-size:14px;">Reservations</button>
+            <button type="button" class="btn-outline-teal" data-faq-cat="Amenities" style="padding:9px 16px;font-size:14px;">Amenities</button>
+            <button type="button" class="btn-outline-teal" data-faq-cat="Stay Policies" style="padding:9px 16px;font-size:14px;">Stay Policies</button>
+          </div>
+        </div>
+
+        <div id="faqAccordion"></div>
+      </div>
+    </section>
+
+    <section class="section-pad testimonials-section">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-title">Every stay has a story</h2>
+            <p class="section-lead">Trusted by thousands of business travelers and vacationing families.</p>
+          </div>
+        </div>
+        <div class="testimonials-grid" id="faqTestimonials"></div>
+      </div>
+    </section>
+  </main>
+
+  <section id="prefooterBanner"></section>
+  <footer id="siteFooter"></footer>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/booking.js"></script>
+  <script src="./js/shared.js"></script>
+  <script>
+    (function () {
+      const DATA = window.YANTRA_DATA;
+      window.YantraUI.initPage({ activeKey: "faqs", hasPrefooter: true });
+
+      let activeCat = "All";
+      let openIdx = 0;
+
+      function renderFaqs() {
+        const q = document.getElementById("faqSearch").value.trim().toLowerCase();
+        const filtered = DATA.faqs.filter((f) => {
+          const catOk = activeCat === "All" || f.category === activeCat;
+          const kwOk = !q || f.q.toLowerCase().includes(q) || f.a.toLowerCase().includes(q);
+          return catOk && kwOk;
+        });
+
+        const wrap = document.getElementById("faqAccordion");
+        if (filtered.length === 0) {
+          wrap.innerHTML = `<p style="padding:28px;background:#F3F9F9;border-radius:8px;text-align:center;">No matching questions found. <a href="./contact.html" style="color:#148992;font-weight:700;">Ask our Concierge &rarr;</a></p>`;
+          return;
+        }
+
+        wrap.innerHTML = filtered
+          .map(
+            (item, i) => `
+          <div class="faq-item">
+            <button type="button" class="faq-question" data-faq-idx="${i}" aria-expanded="${i === openIdx}">
+              <span>${item.q}</span>
+              <span style="color:#148992;font-size:22px;">${i === openIdx ? "&minus;" : "+"}</span>
+            </button>
+            <div class="faq-answer" ${i === openIdx ? "" : "hidden"}>${item.a}</div>
+          </div>`
+          )
+          .join("");
+
+        wrap.querySelectorAll("[data-faq-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-faq-idx"));
+            openIdx = openIdx === idx ? -1 : idx;
+            renderFaqs();
+          });
+        });
+      }
+
+      document.getElementById("faqSearch").addEventListener("input", renderFaqs);
+      document.querySelectorAll("[data-faq-cat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.getAttribute("data-faq-cat");
+          openIdx = 0;
+          document.querySelectorAll("[data-faq-cat]").forEach((b) => {
+            const isAct = b.getAttribute("data-faq-cat") === activeCat;
+            b.className = isAct ? "btn-teal" : "btn-outline-teal";
+          });
+          renderFaqs();
+        });
+      });
+
+      renderFaqs();
+
+      document.getElementById("faqTestimonials").innerHTML = DATA.testimonials
+        .map(
+          (t) => `
+        <article class="testimonial-card">
+          <p class="testimonial-quote">&ldquo;${t.quote}&rdquo;</p>
+          <div class="testimonial-person">
+            <div class="avatar-circle" style="background:${t.color};">${t.initials}</div>
+            <div>
+              <div class="person-name">${t.name}</div>
+              <div class="person-country">${t.country}</div>
+            </div>
+          </div>
+        </article>`
+        )
+        .join("");
+    })();
+  </script>
+</body>
+</html>

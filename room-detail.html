@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suite Details &amp; Booking — Yantra Hotels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+
+  <header id="siteHeader"></header>
+
+  <main class="section-pad" style="padding-top:36px;">
+    <div class="container">
+      <div class="breadcrumb" style="color:#5A6475;margin-bottom:18px;">
+        <a href="./index.html" style="color:#148992;font-weight:600;">Home</a>
+        <span>&rsaquo;</span>
+        <a href="./rooms.html" style="color:#148992;font-weight:600;">Rooms &amp; Suites</a>
+        <span>&rsaquo;</span>
+        <span id="crumbRoomTitle">Suite Details</span>
+      </div>
+
+      <!-- Header Summary -->
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px;">
+        <div>
+          <span id="detailMetaBadge" style="display:inline-block;padding:4px 12px;border-radius:20px;background:#F3F9F9;color:#148992;font-weight:700;font-size:13px;margin-bottom:8px;"></span>
+          <h1 id="detailTitle" style="margin:0;font-size:44px;line-height:1.15;"></h1>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:32px;font-weight:700;color:#148992;" id="detailPrice"></div>
+          <div style="font-size:14px;color:#5A6475;" id="detailRating"></div>
+        </div>
+      </div>
+
+      <!-- Bento Photo Gallery -->
+      <div class="bento-gallery" id="bentoGallery"></div>
+
+      <!-- Two Column Detail + Sticky Booking Sidebar -->
+      <div class="detail-layout">
+        <div>
+          <div class="detail-card">
+            <h2 style="margin:0 0 12px;font-size:26px;">Suite Overview</h2>
+            <p id="detailDescription" style="margin:0 0 20px;font-size:17px;color:#334155;line-height:1.7;"></p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-top:16px;border-top:1px solid #EEF1F4;">
+              <div><small style="color:#5A6475;display:block;">Suite Area</small><strong id="detailSize"></strong></div>
+              <div><small style="color:#5A6475;display:block;">Bedding</small><strong id="detailBeds"></strong></div>
+              <div><small style="color:#5A6475;display:block;">Max Occupancy</small><strong id="detailCap"></strong></div>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <h2 style="margin:0 0 16px;font-size:26px;">In-Suite Amenities &amp; Services</h2>
+            <div id="detailAmenities" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;"></div>
+          </div>
+
+          <div class="detail-card">
+            <h2 style="margin:0 0 14px;font-size:26px;">Stay Policies &amp; House Rules</h2>
+            <ul id="detailRules" style="margin:0;padding-left:20px;line-height:1.9;color:#334155;"></ul>
+          </div>
+        </div>
+
+        <!-- Sticky Functional Booking Calculator -->
+        <aside class="booking-sidebar">
+          <h3 style="margin:0 0 6px;font-size:24px;">Reserve This Suite</h3>
+          <p style="margin:0 0 16px;font-size:14px;color:#5A6475;">Instant confirmation &amp; real-time date availability check.</p>
+
+          <div class="availability-pill ok" id="availStatusPill">Checking availability...</div>
+
+          <form id="detailBookingForm">
+            <div class="booking-form-grid">
+              <div class="field-box">
+                <label for="dbCheckIn">Check In</label>
+                <input type="date" id="dbCheckIn" required />
+              </div>
+              <div class="field-box">
+                <label for="dbCheckOut">Check Out</label>
+                <input type="date" id="dbCheckOut" required />
+              </div>
+              <div class="field-box">
+                <label for="dbAdults">Adults</label>
+                <select id="dbAdults">
+                  <option value="1">1 Adult</option>
+                  <option value="2" selected>2 Adults</option>
+                  <option value="3">3 Adults</option>
+                  <option value="4">4 Adults</option>
+                </select>
+              </div>
+              <div class="field-box">
+                <label for="dbChildren">Children</label>
+                <select id="dbChildren">
+                  <option value="0" selected>0 Children</option>
+                  <option value="1">1 Child</option>
+                  <option value="2">2 Children</option>
+                  <option value="3">3 Children</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="margin:14px 0;">
+              <strong style="font-size:13px;display:block;margin-bottom:8px;">Enhance Your Stay (Optional)</strong>
+              <label style="display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:6px;cursor:pointer;">
+                <input type="checkbox" name="dbAddon" value="breakfast" /> Artisanal Breakfast ($25 / night)
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:6px;cursor:pointer;">
+                <input type="checkbox" name="dbAddon" value="airport" /> Private Airport Chauffeur ($45)
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;">
+                <input type="checkbox" name="dbAddon" value="spa" /> Yantra Hydro-Spa Pass ($80)
+              </label>
+            </div>
+
+            <div class="field-box" style="margin-bottom:12px;">
+              <label for="dbPromo">Promo Code (e.g. WEEKEND20 or FAMILY35)</label>
+              <input type="text" id="dbPromo" placeholder="Enter promo code" style="text-transform:uppercase;" />
+            </div>
+
+            <div class="quote-summary-box" id="quoteBox"></div>
+
+            <div class="booking-form-grid" style="margin-bottom:14px;">
+              <div class="field-box full">
+                <label for="dbGuestName">Guest Full Name *</label>
+                <input type="text" id="dbGuestName" placeholder="e.g. Priya Kapoor" required />
+              </div>
+              <div class="field-box">
+                <label for="dbGuestEmail">Email *</label>
+                <input type="email" id="dbGuestEmail" placeholder="you@example.com" required />
+              </div>
+              <div class="field-box">
+                <label for="dbGuestPhone">Phone / WhatsApp *</label>
+                <input type="tel" id="dbGuestPhone" placeholder="+1 555 0192" required />
+              </div>
+              <div class="field-box full">
+                <label for="dbRequests">Special Requests</label>
+                <textarea id="dbRequests" rows="2" placeholder="High floor, hypoallergenic pillows, late arrival..."></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-teal" id="dbSubmitBtn" style="width:100%;height:50px;">Confirm Instant Booking</button>
+          </form>
+
+          <div id="bookingConfirmationBox" hidden style="margin-top:18px;padding:18px;background:#D9EEE9;border-radius:10px;"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Photo Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" hidden>
+    <div class="modal-box" style="max-width:860px;padding:18px;">
+      <button type="button" class="modal-close-btn" id="closeLightbox" aria-label="Close">&times;</button>
+      <img id="lightboxImg" src="" alt="Suite Gallery" style="width:100%;max-height:72vh;object-fit:cover;border-radius:8px;" />
+    </div>
+  </div>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/booking.js"></script>
+  <script src="./js/shared.js"></script>
+  <script>
+    (function () {
+      const DATA = window.YANTRA_DATA;
+      const BOOK = window.YantraBooking;
+
+      window.YantraUI.initPage({ activeKey: "rooms", hasPrefooter: false });
+
+      const params = new URLSearchParams(window.location.search);
+      const roomId = params.get("id") || "presidential-suite";
+      const room = DATA.rooms.find((r) => r.id === roomId) || DATA.rooms[0];
+
+      document.title = `${room.title} — Yantra Hotels`;
+      document.getElementById("crumbRoomTitle").textContent = room.title;
+      document.getElementById("detailMetaBadge").textContent = `${room.category} · ${room.location}`;
+      document.getElementById("detailTitle").textContent = room.title;
+      document.getElementById("detailPrice").innerHTML = `$${room.price} <small style="font-size:15px;font-weight:400;color:#5A6475;">/ night</small>`;
+      document.getElementById("detailRating").innerHTML = `&#9733; ${room.rating.toFixed(1)} Guest Rating`;
+      document.getElementById("detailDescription").textContent = room.description;
+      document.getElementById("detailSize").textContent = room.size;
+      document.getElementById("detailBeds").textContent = room.beds;
+      document.getElementById("detailCap").textContent = `${room.maxAdults} Adults, ${room.maxChildren} Children`;
+
+      document.getElementById("detailAmenities").innerHTML = room.amenities
+        .map((a) => `<div style="display:flex;align-items:center;gap:8px;font-size:15px;"><span style="color:#148992;font-weight:700;">&#10003;</span> ${a}</div>`)
+        .join("");
+
+      document.getElementById("detailRules").innerHTML = room.rules.map((r) => `<li>${r}</li>`).join("");
+
+      // Bento Gallery
+      const imgs = room.images.concat(room.images).slice(0, 5);
+      const galleryWrap = document.getElementById("bentoGallery");
+      galleryWrap.innerHTML = imgs
+        .map(
+          (src, idx) => `
+        <div class="bento-item ${idx === 0 ? "lead" : ""}" data-lb-src="${src}">
+          <img src="${src}" alt="${room.title} view ${idx + 1}" />
+        </div>`
+        )
+        .join("");
+
+      const lbModal = document.getElementById("lightboxModal");
+      const lbImg = document.getElementById("lightboxImg");
+      galleryWrap.querySelectorAll("[data-lb-src]").forEach((box) => {
+        box.addEventListener("click", () => {
+          lbImg.src = box.getAttribute("data-lb-src");
+          lbModal.hidden = false;
+        });
+      });
+      document.getElementById("closeLightbox").addEventListener("click", () => (lbModal.hidden = true));
+      lbModal.addEventListener("click", (e) => { if (e.target === lbModal) lbModal.hidden = true; });
+
+      // Live Booking Form & Calculator
+      const defs = BOOK.getDefaultDates();
+      const inEl = document.getElementById("dbCheckIn");
+      const outEl = document.getElementById("dbCheckOut");
+      const adultsEl = document.getElementById("dbAdults");
+      const childrenEl = document.getElementById("dbChildren");
+      const promoEl = document.getElementById("dbPromo");
+
+      inEl.min = defs.today;
+      inEl.value = params.get("checkIn") || defs.checkIn;
+      outEl.min = inEl.value;
+      outEl.value = params.get("checkOut") || defs.checkOut;
+      if (params.get("adults")) adultsEl.value = Math.min(4, Math.max(1, Number(params.get("adults"))));
+      if (params.get("offer")) promoEl.value = params.get("offer");
+
+      function getSelectedAddons() {
+        return Array.from(document.querySelectorAll('input[name="dbAddon"]:checked')).map((el) => el.value);
+      }
+
+      function refreshQuoteAndAvailability() {
+        const avail = BOOK.isRoomAvailable(room.id, inEl.value, outEl.value);
+        const pill = document.getElementById("availStatusPill");
+        const submitBtn = document.getElementById("dbSubmitBtn");
+
+        pill.textContent = avail.reason;
+        pill.className = `availability-pill ${avail.available ? "ok" : "err"}`;
+        submitBtn.disabled = !avail.available;
+        submitBtn.style.opacity = avail.available ? "1" : "0.55";
+
+        const quote = BOOK.computeQuote({
+          room,
+          checkIn: inEl.value,
+          checkOut: outEl.value,
+          adults: adultsEl.value,
+          children: childrenEl.value,
+          addons: getSelectedAddons(),
+          promoCode: promoEl.value
+        });
+
+        const box = document.getElementById("quoteBox");
+        if (!quote.valid) {
+          box.innerHTML = `<div style="color:#9B1C1C;font-weight:600;">Select valid check-in and check-out dates to view pricing.</div>`;
+          return;
+        }
+
+        box.innerHTML = `
+          <div class="quote-line"><span>$${quote.nightlyRate} &times; ${quote.nights} night${quote.nights > 1 ? "s" : ""}</span><strong>$${quote.baseSubtotal}</strong></div>
+          ${quote.addonsTotal > 0 ? `<div class="quote-line"><span>Selected Add-ons</span><strong>+$${quote.addonsTotal}</strong></div>` : ""}
+          ${quote.discountAmount > 0 ? `<div class="quote-line" style="color:#148992;"><span>Promo (${quote.promoApplied} &minus;${quote.discountPercent}%)</span><strong>&minus;$${quote.discountAmount}</strong></div>` : ""}
+          <div class="quote-line"><span>Hospitality Taxes (12%)</span><strong>$${quote.taxAmount}</strong></div>
+          <div class="quote-total"><span>Total Stay</span><span>$${quote.grandTotal}</span></div>
+          ${quote.capacityWarning ? `<div style="margin-top:8px;font-size:12px;color:#9B1C1C;">${quote.capacityWarning}</div>` : ""}
+        `;
+      }
+
+      inEl.addEventListener("change", () => {
+        if (outEl.value <= inEl.value) {
+          const dt = BOOK.parseYMD(inEl.value);
+          if (dt) {
+            dt.setDate(dt.getDate() + 1);
+            outEl.value = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+          }
+        }
+        outEl.min = inEl.value;
+        refreshQuoteAndAvailability();
+      });
+
+      [outEl, adultsEl, childrenEl, promoEl].forEach((el) => el.addEventListener("input", refreshQuoteAndAvailability));
+      document.querySelectorAll('input[name="dbAddon"]').forEach((el) => el.addEventListener("change", refreshQuoteAndAvailability));
+
+      refreshQuoteAndAvailability();
+
+      document.getElementById("detailBookingForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const res = BOOK.createBooking({
+          roomId: room.id,
+          checkIn: inEl.value,
+          checkOut: outEl.value,
+          adults: adultsEl.value,
+          children: childrenEl.value,
+          addons: getSelectedAddons(),
+          promoCode: promoEl.value,
+          guestName: document.getElementById("dbGuestName").value,
+          guestEmail: document.getElementById("dbGuestEmail").value,
+          guestPhone: document.getElementById("dbGuestPhone").value,
+          specialRequests: document.getElementById("dbRequests").value
+        });
+
+        if (!res.ok) {
+          window.YantraUI.showToast(res.error);
+          refreshQuoteAndAvailability();
+          return;
+        }
+
+        const b = res.booking;
+        window.YantraUI.updateHeaderBadges();
+        refreshQuoteAndAvailability();
+
+        const confBox = document.getElementById("bookingConfirmationBox");
+        const waUrl = BOOK.buildWhatsAppLink(
+          `Hello Yantra Hotels! Booking Reference: ${b.ref}\nSuite: ${b.roomTitle}\nDates: ${b.checkIn} to ${b.checkOut} (${b.nights} nights)\nGuest: ${b.guestName} (${b.guestPhone})\nTotal: $${b.grandTotal}`
+        );
+
+        confBox.innerHTML = `
+          <div style="font-weight:700;font-size:18px;color:#063336;margin-bottom:6px;">Reservation Confirmed!</div>
+          <div style="font-size:14px;margin-bottom:10px;">
+            Reference: <strong>${b.ref}</strong><br/>
+            ${b.roomTitle} &middot; ${BOOK.formatDisplayDate(b.checkIn)} &rarr; ${BOOK.formatDisplayDate(b.checkOut)}<br/>
+            Total Confirmed: <strong>$${b.grandTotal}</strong>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="./booking.html" class="btn-teal" style="padding:8px 14px;font-size:13px;">Manage Bookings</a>
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-outline-teal" style="padding:8px 14px;font-size:13px;">Send Receipt on WhatsApp</a>
+          </div>
+        `;
+        confBox.hidden = false;
+        e.target.reset();
+        inEl.value = defs.checkIn;
+        outEl.value = defs.checkOut;
+        window.YantraUI.showToast(`Booking ${b.ref} confirmed!`);
+      });
+    })();
+  </script>
+</body>
+</html>

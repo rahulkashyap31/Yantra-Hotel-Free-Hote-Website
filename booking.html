@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reservations &amp; My Bookings — Yantra Hotels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+
+  <header id="siteHeader"></header>
+
+  <section class="page-hero" style="background-image: url('./assets/images/amenity-pool.jpg');">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="breadcrumb"><a href="./index.html">Home</a> <span>&rsaquo;</span> <span>Reservations &amp; My Bookings</span></div>
+      <h1 class="page-hero-title">Complete Your Reservation</h1>
+      <p class="hero-subtitle" style="margin-bottom:0;">Instant availability checks, transparent pricing, and self-service reservation management.</p>
+    </div>
+  </section>
+
+  <main class="section-pad" style="padding-top:52px;">
+    <div class="container">
+      <div class="detail-layout">
+        <!-- Left: Full Checkout Reservation Form -->
+        <div class="detail-card" style="padding:34px;">
+          <h2 style="margin:0 0 6px;font-size:30px;">New Room Reservation</h2>
+          <p style="margin:0 0 22px;color:#5A6475;">Choose your preferred suite, dates, and optional enhancements below.</p>
+
+          <div class="availability-pill ok" id="bkAvailPill">Checking availability...</div>
+
+          <form id="fullBookingForm">
+            <div class="booking-form-grid">
+              <div class="field-box full">
+                <label for="bkRoom">Select Suite / Room *</label>
+                <select id="bkRoom" required></select>
+              </div>
+              <div class="field-box">
+                <label for="bkCheckIn">Check In Date *</label>
+                <input type="date" id="bkCheckIn" required />
+              </div>
+              <div class="field-box">
+                <label for="bkCheckOut">Check Out Date *</label>
+                <input type="date" id="bkCheckOut" required />
+              </div>
+              <div class="field-box">
+                <label for="bkAdults">Adults</label>
+                <select id="bkAdults">
+                  <option value="1">1 Adult</option>
+                  <option value="2" selected>2 Adults</option>
+                  <option value="3">3 Adults</option>
+                  <option value="4">4 Adults</option>
+                </select>
+              </div>
+              <div class="field-box">
+                <label for="bkChildren">Children</label>
+                <select id="bkChildren">
+                  <option value="0" selected>0 Children</option>
+                  <option value="1">1 Child</option>
+                  <option value="2">2 Children</option>
+                  <option value="3">3 Children</option>
+                </select>
+              </div>
+              <div class="field-box full">
+                <label for="bkPromo">Promo Code (WEEKEND20, FAMILY35, HONEYMOON25, WORKATION15)</label>
+                <input type="text" id="bkPromo" placeholder="Optional promo code" style="text-transform:uppercase;" />
+              </div>
+            </div>
+
+            <div style="margin:18px 0;padding:16px;background:#F3F9F9;border-radius:8px;">
+              <strong style="display:block;margin-bottom:10px;">Optional Stay Add-Ons</strong>
+              <label style="display:flex;align-items:center;gap:8px;margin-bottom:6px;cursor:pointer;">
+                <input type="checkbox" name="bkAddon" value="breakfast" /> Artisanal Daily Breakfast ($25 / night)
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;margin-bottom:6px;cursor:pointer;">
+                <input type="checkbox" name="bkAddon" value="airport" /> Private Airport Chauffeur ($45)
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" name="bkAddon" value="spa" /> Yantra Hydro-Spa Pass ($80)
+              </label>
+            </div>
+
+            <h3 style="margin:22px 0 12px;font-size:20px;">Guest Details</h3>
+            <div class="booking-form-grid">
+              <div class="field-box full">
+                <label for="bkName">Full Name *</label>
+                <input type="text" id="bkName" placeholder="e.g. Aarav Mehta" required />
+              </div>
+              <div class="field-box">
+                <label for="bkEmail">Email Address *</label>
+                <input type="email" id="bkEmail" placeholder="name@example.com" required />
+              </div>
+              <div class="field-box">
+                <label for="bkPhone">Phone / WhatsApp *</label>
+                <input type="tel" id="bkPhone" placeholder="+1 555 0199" required />
+              </div>
+              <div class="field-box full">
+                <label for="bkNotes">Special Requests</label>
+                <textarea id="bkNotes" rows="2" placeholder="Arrival time, dietary preferences, celebration note..."></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-teal" id="bkSubmitBtn" style="width:100%;height:52px;margin-top:16px;">Confirm &amp; Lock In Reservation</button>
+          </form>
+        </div>
+
+        <!-- Right: Live Rate Summary -->
+        <aside class="booking-sidebar">
+          <div id="bkSelectedPreview" style="margin-bottom:16px;"></div>
+          <h3 style="margin:0 0 8px;font-size:22px;">Price Breakdown</h3>
+          <div class="quote-summary-box" id="bkQuoteBox"></div>
+          <p style="font-size:13px;color:#5A6475;margin:0;">
+            Free cancellation up to 24–48 hours before arrival. No hidden resort fees.
+          </p>
+        </aside>
+      </div>
+
+      <!-- My Confirmed Bookings List -->
+      <section style="margin-top:64px;" id="myBookingsSection">
+        <div class="section-header-row" style="margin-bottom:24px;">
+          <div>
+            <h2 class="section-title" style="font-size:36px;">My Reservations</h2>
+            <p class="section-lead">Confirmed reservations are stored locally in your browser so you can review or cancel anytime.</p>
+          </div>
+        </div>
+
+        <div id="myBookingsList"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/booking.js"></script>
+  <script src="./js/shared.js"></script>
+  <script>
+    (function () {
+      const DATA = window.YANTRA_DATA;
+      const BOOK = window.YantraBooking;
+
+      window.YantraUI.initPage({ activeKey: "rooms", hasPrefooter: false });
+
+      const params = new URLSearchParams(window.location.search);
+      const defs = BOOK.getDefaultDates();
+
+      const roomEl = document.getElementById("bkRoom");
+      const inEl = document.getElementById("bkCheckIn");
+      const outEl = document.getElementById("bkCheckOut");
+      const adultsEl = document.getElementById("bkAdults");
+      const childrenEl = document.getElementById("bkChildren");
+      const promoEl = document.getElementById("bkPromo");
+
+      roomEl.innerHTML = DATA.rooms
+        .map((r) => `<option value="${r.id}">${r.title} — ${r.location} ($${r.price}/night)</option>`)
+        .join("");
+
+      if (params.get("room") && DATA.rooms.some((r) => r.id === params.get("room"))) {
+        roomEl.value = params.get("room");
+      }
+      inEl.min = defs.today;
+      inEl.value = params.get("checkIn") || defs.checkIn;
+      outEl.min = inEl.value;
+      outEl.value = params.get("checkOut") || defs.checkOut;
+      if (params.get("adults")) adultsEl.value = Math.min(4, Math.max(1, Number(params.get("adults"))));
+      if (params.get("offer")) promoEl.value = params.get("offer");
+
+      function getAddons() {
+        return Array.from(document.querySelectorAll('input[name="bkAddon"]:checked')).map((el) => el.value);
+      }
+
+      function updateBookingSummary() {
+        const room = DATA.rooms.find((r) => r.id === roomEl.value) || DATA.rooms[0];
+        document.getElementById("bkSelectedPreview").innerHTML = `
+          <img src="${room.images[0]}" alt="${room.title}" style="width:100%;height:175px;object-fit:cover;border-radius:8px;margin-bottom:10px;" />
+          <div style="font-weight:700;font-size:20px;">${room.title}</div>
+          <div style="font-size:14px;color:#5A6475;">${room.location} &middot; ${room.beds} &middot; ${room.size}</div>
+        `;
+
+        const avail = BOOK.isRoomAvailable(room.id, inEl.value, outEl.value);
+        const pill = document.getElementById("bkAvailPill");
+        const btn = document.getElementById("bkSubmitBtn");
+        pill.textContent = avail.reason;
+        pill.className = `availability-pill ${avail.available ? "ok" : "err"}`;
+        btn.disabled = !avail.available;
+        btn.style.opacity = avail.available ? "1" : "0.55";
+
+        const quote = BOOK.computeQuote({
+          room,
+          checkIn: inEl.value,
+          checkOut: outEl.value,
+          adults: adultsEl.value,
+          children: childrenEl.value,
+          addons: getAddons(),
+          promoCode: promoEl.value
+        });
+
+        const qBox = document.getElementById("bkQuoteBox");
+        if (!quote.valid) {
+          qBox.innerHTML = `<div style="color:#9B1C1C;font-weight:600;">Choose a check-out date after check-in.</div>`;
+          return;
+        }
+
+        qBox.innerHTML = `
+          <div class="quote-line"><span>$${quote.nightlyRate} &times; ${quote.nights} night${quote.nights > 1 ? "s" : ""}</span><strong>$${quote.baseSubtotal}</strong></div>
+          ${quote.addonsTotal > 0 ? `<div class="quote-line"><span>Add-ons</span><strong>+$${quote.addonsTotal}</strong></div>` : ""}
+          ${quote.discountAmount > 0 ? `<div class="quote-line" style="color:#148992;"><span>Promo (${quote.promoApplied} &minus;${quote.discountPercent}%)</span><strong>&minus;$${quote.discountAmount}</strong></div>` : ""}
+          <div class="quote-line"><span>Hospitality Taxes (12%)</span><strong>$${quote.taxAmount}</strong></div>
+          <div class="quote-total"><span>Grand Total</span><span>$${quote.grandTotal}</span></div>
+          ${quote.capacityWarning ? `<div style="margin-top:8px;font-size:12px;color:#9B1C1C;">${quote.capacityWarning}</div>` : ""}
+        `;
+      }
+
+      inEl.addEventListener("change", () => {
+        if (outEl.value <= inEl.value) {
+          const dt = BOOK.parseYMD(inEl.value);
+          if (dt) {
+            dt.setDate(dt.getDate() + 1);
+            outEl.value = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+          }
+        }
+        outEl.min = inEl.value;
+        updateBookingSummary();
+      });
+
+      [roomEl, outEl, adultsEl, childrenEl, promoEl].forEach((el) => el.addEventListener("input", updateBookingSummary));
+      document.querySelectorAll('input[name="bkAddon"]').forEach((el) => el.addEventListener("change", updateBookingSummary));
+
+      function renderMyBookings() {
+        const list = BOOK.getBookings();
+        const wrap = document.getElementById("myBookingsList");
+        if (list.length === 0) {
+          wrap.innerHTML = `<div style="padding:32px;background:#F3F9F9;border-radius:10px;text-align:center;color:#5A6475;">No reservations yet. Complete the form above to book your stay!</div>`;
+          return;
+        }
+
+        wrap.innerHTML = list
+          .map((b) => {
+            const waUrl = BOOK.buildWhatsAppLink(
+              `Booking Reference: ${b.ref}\nSuite: ${b.roomTitle}\nDates: ${b.checkIn} to ${b.checkOut}\nGuest: ${b.guestName}\nTotal: $${b.grandTotal}`
+            );
+            return `
+            <div class="booking-record-card ${b.status === "Cancelled" ? "cancelled" : ""}">
+              <img src="${b.roomImage}" alt="${b.roomTitle}" />
+              <div>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px;">
+                  <strong style="font-size:20px;">${b.roomTitle}</strong>
+                  <span style="padding:3px 10px;border-radius:14px;font-size:12px;font-weight:700;background:${b.status === "Confirmed" ? "#D9EEE9" : "#E5E7EB"};color:${b.status === "Confirmed" ? "#063336" : "#4B5563"};">${b.status}</span>
+                  <span style="font-size:13px;color:#5A6475;">Ref: <strong>${b.ref}</strong></span>
+                </div>
+                <div style="font-size:15px;margin-bottom:4px;">
+                  ${BOOK.formatDisplayDate(b.checkIn)} &rarr; ${BOOK.formatDisplayDate(b.checkOut)} (${b.nights} night${b.nights > 1 ? "s" : ""}) &middot; ${b.adults} Adult(s), ${b.children} Child(ren)
+                </div>
+                <div style="font-size:14px;color:#5A6475;">
+                  Guest: ${b.guestName} (${b.guestEmail}) ${b.promoApplied ? `· Promo: ${b.promoApplied}` : ""}
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:22px;font-weight:700;color:#148992;margin-bottom:10px;">$${b.grandTotal}</div>
+                <div style="display:flex;gap:8px;justify-content:flex-end;">
+                  ${
+                    b.status === "Confirmed"
+                      ? `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-outline-teal" style="padding:7px 12px;font-size:13px;">WhatsApp Copy</a>
+                         <button type="button" class="btn-outline-teal" data-cancel-ref="${b.ref}" style="padding:7px 12px;font-size:13px;border-color:#9B1C1C;color:#9B1C1C;">Cancel</button>`
+                      : `<span style="font-size:13px;color:#6B7280;">Dates Released</span>`
+                  }
+                </div>
+              </div>
+            </div>`;
+          })
+          .join("");
+
+        wrap.querySelectorAll("[data-cancel-ref]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const ref = btn.getAttribute("data-cancel-ref");
+            BOOK.cancelBooking(ref);
+            window.YantraUI.updateHeaderBadges();
+            updateBookingSummary();
+            renderMyBookings();
+            window.YantraUI.showToast(`Reservation ${ref} cancelled and dates released.`);
+          });
+        });
+      }
+
+      document.getElementById("fullBookingForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const res = BOOK.createBooking({
+          roomId: roomEl.value,
+          checkIn: inEl.value,
+          checkOut: outEl.value,
+          adults: adultsEl.value,
+          children: childrenEl.value,
+          addons: getAddons(),
+          promoCode: promoEl.value,
+          guestName: document.getElementById("bkName").value,
+          guestEmail: document.getElementById("bkEmail").value,
+          guestPhone: document.getElementById("bkPhone").value,
+          specialRequests: document.getElementById("bkNotes").value
+        });
+
+        if (!res.ok) {
+          window.YantraUI.showToast(res.error);
+          updateBookingSummary();
+          return;
+        }
+
+        window.YantraUI.updateHeaderBadges();
+        updateBookingSummary();
+        renderMyBookings();
+        e.target.reset();
+        inEl.value = defs.checkIn;
+        outEl.value = defs.checkOut;
+        window.YantraUI.showToast(`Reservation ${res.booking.ref} confirmed!`);
+        document.getElementById("myBookingsSection").scrollIntoView({ behavior: "smooth" });
+      });
+
+      updateBookingSummary();
+      renderMyBookings();
+    })();
+  </script>
+</body>
+</html>
